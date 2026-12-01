@@ -55,5 +55,7 @@ them unused.
 
 ## Application structure
 - Keep patient and staff screens on separate TanStack routes with shared area navigation; each layout renders an Outlet so detail pages remain reachable.
-- Keep fictional enquiry state in a root-mounted React provider, without browser storage or remote services; patient-to-staff read-back works in one session and refreshing resets the demonstration.
+- Keep fictional accounts, session and enquiries in a versioned, schema-validated browser store owned by the root React provider; the requested offline prototype persists across refresh without external services.
 - Keep scripted chat and emergency routing in a browser-safe domain module; no live AI or clinical decisions belong in the demonstration.
+- Use salted PBKDF2 password hashes and verified-role/ownership checks in the browser demonstration; never represent local storage or client-side guards as production security.
+- Share non-clinical fictional document content between recovery pages and scripted chat so answers remain grounded in the same demonstration source.
