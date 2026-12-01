@@ -52,3 +52,8 @@ belong to this project, so change one only when the user asks for a different
 standard. Only Oxlint loads `tools/oxlint/`, `@cloudflare/oxlint-config`,
 `@oxlint/plugins` and `oxlint-tsgolint`, so keep them even when a tool reports
 them unused.
+
+## Application structure
+- Keep patient and staff screens on separate TanStack routes with shared area navigation; each layout renders an Outlet so detail pages remain reachable.
+- Keep fictional enquiry state in a root-mounted React provider, without browser storage or remote services; patient-to-staff read-back works in one session and refreshing resets the demonstration.
+- Keep scripted chat and emergency routing in a browser-safe domain module; no live AI or clinical decisions belong in the demonstration.
