@@ -29,8 +29,8 @@ describe("Healthcare support boundaries", () => {
 describe("Demonstration enquiry rules", () => {
   it("allows pending, in progress and resolved status changes", () => {
     expect(updateEnquiry(initialEnquiries, "MC-1001", "Pending", "")[0]?.status).toBe("Pending");
-    expect(updateEnquiry(initialEnquiries, "MC-1001", "In progress", "")[0]?.status).toBe(
-      "In progress",
+    expect(updateEnquiry(initialEnquiries, "MC-1001", "In Progress", "")[0]?.status).toBe(
+      "In Progress",
     );
     expect(updateEnquiry(initialEnquiries, "MC-1001", "Resolved", "")[0]?.status).toBe("Resolved");
   });

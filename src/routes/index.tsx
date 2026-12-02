@@ -15,20 +15,11 @@ import { Brand, PublicHeader } from "@/components/mediconnect/shell";
 import { pageHead } from "@/lib/demo";
 import careAsset from "@/assets/mediconnect-care.asset.json";
 export const Route = createFileRoute("/")({
-  head: () => ({
-    ...pageHead(
-      "Better Recovery. Connected Care.",
-      "MediConnect AI connects South African patients and healthcare teams after discharge. Explore a safe, fictional demonstration.",
+  head: () =>
+    pageHead(
+      "MediConnect AI — Metro General Hospital",
+      "Connecting Patients. Empowering Healthcare. Register or log in to the fictional Metro General Hospital demonstration.",
     ),
-    meta: [
-      ...pageHead(
-        "Better Recovery. Connected Care.",
-        "MediConnect AI connects South African patients and healthcare teams after discharge. Explore a safe, fictional demonstration.",
-      ).meta,
-      { property: "og:image", content: careAsset.url },
-      { name: "twitter:image", content: careAsset.url },
-    ],
-  }),
   component: Welcome,
 });
 function Welcome() {
@@ -46,21 +37,30 @@ function Welcome() {
             <div className="hero-copy">
               <span className="hero-label">
                 <HeartHandshake size={15} />
-                Connected care, even after you leave
+                Metro General Hospital
               </span>
               <h1>
-                Welcome to <span className="text-primary">Medicare</span>
+                <span className="text-primary">MediConnect AI</span>
               </h1>
               <p className="hero-tagline">
-                Better Recovery.
+                Connecting Patients.
                 <br />
-                <span className="text-primary">Connected Care.</span>
+                <span className="text-primary">Empowering Healthcare.</span>
               </p>
               <p className="hero-description">
-                Leaving hospital shouldn’t mean feeling on your own. Find recovery information, ask
-                questions and stay connected to your healthcare team.
+                Metro General Hospital’s digital patient-support service. Find consultation and
+                recovery information, ask questions and stay connected to your healthcare team.
+              </p>
+              <p className="form-note mt-3">
+                Metro General Hospital is fictional. Use invented details only.
               </p>
               <div className="hero-actions">
+                <Button asChild size="lg">
+                  <Link to="/patient/register">
+                    Create Patient Account
+                    <ArrowRight />
+                  </Link>
+                </Button>
                 <Button asChild size="lg">
                   <Link to="/patient/login">
                     <Heart size={18} />
@@ -106,7 +106,15 @@ function Welcome() {
           </div>
         </div>
         <section className="welcome-section site-width">
-          <p className="eyebrow">CARE DOESN’T END AT DISCHARGE</p>
+          <div className="flex flex-wrap justify-center gap-3 mb-6">
+            <Button asChild variant="outline">
+              <Link to="/onboarding">Patient onboarding & QR card</Link>
+            </Button>
+            <Button asChild variant="link">
+              <Link to="/governance">Safety & governance</Link>
+            </Button>
+          </div>
+          <p className="eyebrow">SUPPORT BEYOND EVERY CONSULTATION</p>
           <h2>Feel supported. Stay connected.</h2>
           <p className="section-description">
             A simpler way to find clarity and connect with the people looking after you.

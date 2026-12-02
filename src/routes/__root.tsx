@@ -85,14 +85,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         name: "description",
         content:
-          "Better Recovery. Connected Care. Post-discharge support for South African patients and care teams.",
+          "Connecting Patients. Empowering Healthcare. Fictional Metro General Hospital patient support demonstration.",
       },
 
       { property: "og:title", content: "MediConnect AI" },
       {
         property: "og:description",
         content:
-          "Better Recovery. Connected Care. Post-discharge support for South African patients and care teams.",
+          "Connecting Patients. Empowering Healthcare. Fictional Metro General Hospital patient support demonstration.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -106,7 +106,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "icon", href: "/favicon.png", type: "image/png" },
     ],
   }),
   shellComponent: RootShell,

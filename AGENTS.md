@@ -59,3 +59,7 @@ them unused.
 - Keep scripted chat and emergency routing in a browser-safe domain module; no live AI or clinical decisions belong in the demonstration.
 - Use salted PBKDF2 password hashes and verified-role/ownership checks in the browser demonstration; never represent local storage or client-side guards as production security.
 - Share non-clinical fictional document content between recovery pages and scripted chat so answers remain grounded in the same demonstration source.
+- Store scripted conversations with route-derived IDs, patient ownership, timestamped message parts and linked enquiry IDs in the existing browser store, so refresh and account switching retain isolated history without live AI.
+- Filter staff enquiries by the authenticated fictional account's department in both provider reads and response writes, to demonstrate departmental queue boundaries without claiming production security.
+- Keep the QR destination in one browser-safe public-link module and print only the patient information card, so changing the deployment address does not affect account data.
+- Keep public branding and notices in a dependency-free public shell, with area layouts rendering login instead of Outlet when access fails, to avoid cyclic imports and hydration-time redirects in the offline prototype.

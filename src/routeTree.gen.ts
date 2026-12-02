@@ -10,17 +10,23 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as GovernanceRouteImport } from './routes/governance'
+import { Route as OnboardingRouteImport } from './routes/onboarding'
 import { Route as PatientRouteImport } from './routes/patient'
 import { Route as StaffRouteImport } from './routes/staff'
 import { Route as PatientIndexRouteImport } from './routes/patient.index'
 import { Route as PatientChatRouteImport } from './routes/patient.chat'
 import { Route as PatientContactRouteImport } from './routes/patient.contact'
+import { Route as PatientConversationsRouteImport } from './routes/patient.conversations'
 import { Route as PatientEnquiriesRouteImport } from './routes/patient.enquiries'
 import { Route as PatientRecoveryRouteImport } from './routes/patient.recovery'
 import { Route as PatientLoginRouteImport } from './routes/patient_.login'
+import { Route as PatientRegisterRouteImport } from './routes/patient_.register'
+import { Route as PatientVerifyRouteImport } from './routes/patient_.verify'
 import { Route as StaffIndexRouteImport } from './routes/staff.index'
 import { Route as StaffEnquiriesRouteImport } from './routes/staff.enquiries'
 import { Route as StaffLoginRouteImport } from './routes/staff_.login'
+import { Route as PatientConversationsIdRouteImport } from './routes/patient.conversations_.$id'
 import { Route as PatientEnquiriesIndexRouteImport } from './routes/patient.enquiries.index'
 import { Route as PatientEnquiriesIdRouteImport } from './routes/patient.enquiries.$id'
 import { Route as StaffEnquiriesIndexRouteImport } from './routes/staff.enquiries.index'
@@ -29,6 +35,16 @@ import { Route as StaffEnquiriesIdRouteImport } from './routes/staff.enquiries.$
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GovernanceRoute = GovernanceRouteImport.update({
+  id: '/governance',
+  path: '/governance',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OnboardingRoute = OnboardingRouteImport.update({
+  id: '/onboarding',
+  path: '/onboarding',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PatientRoute = PatientRouteImport.update({
@@ -56,6 +72,11 @@ const PatientContactRoute = PatientContactRouteImport.update({
   path: '/contact',
   getParentRoute: () => PatientRoute,
 } as any)
+const PatientConversationsRoute = PatientConversationsRouteImport.update({
+  id: '/conversations',
+  path: '/conversations',
+  getParentRoute: () => PatientRoute,
+} as any)
 const PatientEnquiriesRoute = PatientEnquiriesRouteImport.update({
   id: '/enquiries',
   path: '/enquiries',
@@ -69,6 +90,16 @@ const PatientRecoveryRoute = PatientRecoveryRouteImport.update({
 const PatientLoginRoute = PatientLoginRouteImport.update({
   id: '/patient_/login',
   path: '/patient/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PatientRegisterRoute = PatientRegisterRouteImport.update({
+  id: '/patient_/register',
+  path: '/patient/register',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PatientVerifyRoute = PatientVerifyRouteImport.update({
+  id: '/patient_/verify',
+  path: '/patient/verify',
   getParentRoute: () => rootRouteImport,
 } as any)
 const StaffIndexRoute = StaffIndexRouteImport.update({
@@ -85,6 +116,11 @@ const StaffLoginRoute = StaffLoginRouteImport.update({
   id: '/staff_/login',
   path: '/staff/login',
   getParentRoute: () => rootRouteImport,
+} as any)
+const PatientConversationsIdRoute = PatientConversationsIdRouteImport.update({
+  id: '/conversations_/$id',
+  path: '/conversations/$id',
+  getParentRoute: () => PatientRoute,
 } as any)
 const PatientEnquiriesIndexRoute = PatientEnquiriesIndexRouteImport.update({
   id: '/',
@@ -109,17 +145,23 @@ const StaffEnquiriesIdRoute = StaffEnquiriesIdRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/governance': typeof GovernanceRoute
+  '/onboarding': typeof OnboardingRoute
   '/patient': typeof PatientRouteWithChildren
   '/staff': typeof StaffRouteWithChildren
   '/patient/chat': typeof PatientChatRoute
   '/patient/contact': typeof PatientContactRoute
+  '/patient/conversations': typeof PatientConversationsRoute
   '/patient/enquiries': typeof PatientEnquiriesRouteWithChildren
   '/patient/recovery': typeof PatientRecoveryRoute
   '/patient/login': typeof PatientLoginRoute
+  '/patient/register': typeof PatientRegisterRoute
+  '/patient/verify': typeof PatientVerifyRoute
   '/staff/enquiries': typeof StaffEnquiriesRouteWithChildren
   '/staff/login': typeof StaffLoginRoute
   '/patient/': typeof PatientIndexRoute
   '/staff/': typeof StaffIndexRoute
+  '/patient/conversations/$id': typeof PatientConversationsIdRoute
   '/patient/enquiries/$id': typeof PatientEnquiriesIdRoute
   '/staff/enquiries/$id': typeof StaffEnquiriesIdRoute
   '/patient/enquiries/': typeof PatientEnquiriesIndexRoute
@@ -127,13 +169,19 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/governance': typeof GovernanceRoute
+  '/onboarding': typeof OnboardingRoute
   '/patient/chat': typeof PatientChatRoute
   '/patient/contact': typeof PatientContactRoute
+  '/patient/conversations': typeof PatientConversationsRoute
   '/patient/recovery': typeof PatientRecoveryRoute
   '/patient/login': typeof PatientLoginRoute
+  '/patient/register': typeof PatientRegisterRoute
+  '/patient/verify': typeof PatientVerifyRoute
   '/staff/login': typeof StaffLoginRoute
   '/patient': typeof PatientIndexRoute
   '/staff': typeof StaffIndexRoute
+  '/patient/conversations/$id': typeof PatientConversationsIdRoute
   '/patient/enquiries/$id': typeof PatientEnquiriesIdRoute
   '/staff/enquiries/$id': typeof StaffEnquiriesIdRoute
   '/patient/enquiries': typeof PatientEnquiriesIndexRoute
@@ -142,17 +190,23 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/governance': typeof GovernanceRoute
+  '/onboarding': typeof OnboardingRoute
   '/patient': typeof PatientRouteWithChildren
   '/staff': typeof StaffRouteWithChildren
   '/patient/chat': typeof PatientChatRoute
   '/patient/contact': typeof PatientContactRoute
+  '/patient/conversations': typeof PatientConversationsRoute
   '/patient/enquiries': typeof PatientEnquiriesRouteWithChildren
   '/patient/recovery': typeof PatientRecoveryRoute
   '/patient_/login': typeof PatientLoginRoute
+  '/patient_/register': typeof PatientRegisterRoute
+  '/patient_/verify': typeof PatientVerifyRoute
   '/staff/enquiries': typeof StaffEnquiriesRouteWithChildren
   '/staff_/login': typeof StaffLoginRoute
   '/patient/': typeof PatientIndexRoute
   '/staff/': typeof StaffIndexRoute
+  '/patient/conversations_/$id': typeof PatientConversationsIdRoute
   '/patient/enquiries/$id': typeof PatientEnquiriesIdRoute
   '/staff/enquiries/$id': typeof StaffEnquiriesIdRoute
   '/patient/enquiries/': typeof PatientEnquiriesIndexRoute
@@ -162,17 +216,23 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/governance'
+    | '/onboarding'
     | '/patient'
     | '/staff'
     | '/patient/chat'
     | '/patient/contact'
+    | '/patient/conversations'
     | '/patient/enquiries'
     | '/patient/recovery'
     | '/patient/login'
+    | '/patient/register'
+    | '/patient/verify'
     | '/staff/enquiries'
     | '/staff/login'
     | '/patient/'
     | '/staff/'
+    | '/patient/conversations/$id'
     | '/patient/enquiries/$id'
     | '/staff/enquiries/$id'
     | '/patient/enquiries/'
@@ -180,13 +240,19 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/governance'
+    | '/onboarding'
     | '/patient/chat'
     | '/patient/contact'
+    | '/patient/conversations'
     | '/patient/recovery'
     | '/patient/login'
+    | '/patient/register'
+    | '/patient/verify'
     | '/staff/login'
     | '/patient'
     | '/staff'
+    | '/patient/conversations/$id'
     | '/patient/enquiries/$id'
     | '/staff/enquiries/$id'
     | '/patient/enquiries'
@@ -194,17 +260,23 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/governance'
+    | '/onboarding'
     | '/patient'
     | '/staff'
     | '/patient/chat'
     | '/patient/contact'
+    | '/patient/conversations'
     | '/patient/enquiries'
     | '/patient/recovery'
     | '/patient_/login'
+    | '/patient_/register'
+    | '/patient_/verify'
     | '/staff/enquiries'
     | '/staff_/login'
     | '/patient/'
     | '/staff/'
+    | '/patient/conversations_/$id'
     | '/patient/enquiries/$id'
     | '/staff/enquiries/$id'
     | '/patient/enquiries/'
@@ -213,9 +285,13 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  GovernanceRoute: typeof GovernanceRoute
+  OnboardingRoute: typeof OnboardingRoute
   PatientRoute: typeof PatientRouteWithChildren
   StaffRoute: typeof StaffRouteWithChildren
   PatientLoginRoute: typeof PatientLoginRoute
+  PatientRegisterRoute: typeof PatientRegisterRoute
+  PatientVerifyRoute: typeof PatientVerifyRoute
   StaffLoginRoute: typeof StaffLoginRoute
 }
 
@@ -226,6 +302,20 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/governance': {
+      id: '/governance'
+      path: '/governance'
+      fullPath: '/governance'
+      preLoaderRoute: typeof GovernanceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/onboarding': {
+      id: '/onboarding'
+      path: '/onboarding'
+      fullPath: '/onboarding'
+      preLoaderRoute: typeof OnboardingRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/patient': {
@@ -263,6 +353,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PatientContactRouteImport
       parentRoute: typeof PatientRoute
     }
+    '/patient/conversations': {
+      id: '/patient/conversations'
+      path: '/conversations'
+      fullPath: '/patient/conversations'
+      preLoaderRoute: typeof PatientConversationsRouteImport
+      parentRoute: typeof PatientRoute
+    }
     '/patient/enquiries': {
       id: '/patient/enquiries'
       path: '/enquiries'
@@ -282,6 +379,20 @@ declare module '@tanstack/react-router' {
       path: '/patient/login'
       fullPath: '/patient/login'
       preLoaderRoute: typeof PatientLoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/patient_/register': {
+      id: '/patient_/register'
+      path: '/patient/register'
+      fullPath: '/patient/register'
+      preLoaderRoute: typeof PatientRegisterRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/patient_/verify': {
+      id: '/patient_/verify'
+      path: '/patient/verify'
+      fullPath: '/patient/verify'
+      preLoaderRoute: typeof PatientVerifyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/staff/': {
@@ -304,6 +415,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/staff/login'
       preLoaderRoute: typeof StaffLoginRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/patient/conversations_/$id': {
+      id: '/patient/conversations_/$id'
+      path: '/conversations/$id'
+      fullPath: '/patient/conversations/$id'
+      preLoaderRoute: typeof PatientConversationsIdRouteImport
+      parentRoute: typeof PatientRoute
     }
     '/patient/enquiries/': {
       id: '/patient/enquiries/'
@@ -352,17 +470,21 @@ const PatientEnquiriesRouteWithChildren =
 interface PatientRouteChildren {
   PatientChatRoute: typeof PatientChatRoute
   PatientContactRoute: typeof PatientContactRoute
+  PatientConversationsRoute: typeof PatientConversationsRoute
   PatientEnquiriesRoute: typeof PatientEnquiriesRouteWithChildren
   PatientRecoveryRoute: typeof PatientRecoveryRoute
   PatientIndexRoute: typeof PatientIndexRoute
+  PatientConversationsIdRoute: typeof PatientConversationsIdRoute
 }
 
 const PatientRouteChildren: PatientRouteChildren = {
   PatientChatRoute: PatientChatRoute,
   PatientContactRoute: PatientContactRoute,
+  PatientConversationsRoute: PatientConversationsRoute,
   PatientEnquiriesRoute: PatientEnquiriesRouteWithChildren,
   PatientRecoveryRoute: PatientRecoveryRoute,
   PatientIndexRoute: PatientIndexRoute,
+  PatientConversationsIdRoute: PatientConversationsIdRoute,
 }
 
 const PatientRouteWithChildren =
@@ -396,9 +518,13 @@ const StaffRouteWithChildren = StaffRoute._addFileChildren(StaffRouteChildren)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  GovernanceRoute: GovernanceRoute,
+  OnboardingRoute: OnboardingRoute,
   PatientRoute: PatientRouteWithChildren,
   StaffRoute: StaffRouteWithChildren,
   PatientLoginRoute: PatientLoginRoute,
+  PatientRegisterRoute: PatientRegisterRoute,
+  PatientVerifyRoute: PatientVerifyRoute,
   StaffLoginRoute: StaffLoginRoute,
 }
 export const routeTree = rootRouteImport

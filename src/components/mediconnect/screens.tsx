@@ -7,19 +7,20 @@ import {
   MessageCircle,
   BookOpen,
   Mail,
-  ShieldCheck,
   Send,
-  HeartPulse,
   CheckCircle2,
-  FileText,
-  Phone,
-  Users,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useDemo } from "@/lib/demo-context";
-import { chatReply, needsEmergencyHelp, emergencyInstruction } from "@/lib/demo";
+import {
+  needsEmergencyHelp,
+  consultationInfo,
+  enquiryCategories,
+  recoveryDocuments,
+} from "@/lib/demo";
+import { timestamp } from "@/lib/conversations";
 import type { Enquiry, EnquiryStatus } from "@/lib/demo";
-import { PublicHeader, DemoNotice, EmergencyNotice } from "./shell";
+import { EmergencyNotice } from "./shell";
 export function PageHeading({
   eyebrow,
   title,
@@ -37,54 +38,10 @@ export function PageHeading({
     </div>
   );
 }
-export function LoginScreen({ staff = false }: { readonly staff?: boolean }): ReactElement {
-  return (
-    <>
-      <PublicHeader />
-      <DemoNotice />
-      <main className="login-main">
-        <div className="login-panel">
-          <div className="feature-icon">{staff ? <Users /> : <HeartPulse />}</div>
-          <h1>{staff ? "Healthcare staff login" : "Patient login"}</h1>
-          <p>
-            {staff
-              ? "A connected view of the people in your care."
-              : "Your recovery. Your care team. One welcoming space."}
-          </p>
-          <div className="demo-account">
-            <span className="avatar">{staff ? "AN" : "NM"}</span>
-            <div>
-              <strong>{staff ? "Aisha Naidoo" : "Nomsa Mokoena"}</strong>
-              <p>
-                {staff ? "Fictional care coordinator" : "Fictional patient"} · Ubuntu Care Centre
-              </p>
-            </div>
-          </div>
-          <p className="form-note">
-            This is a demonstration, not a real login. Please do not enter personal information.
-            Nothing is sent to a healthcare facility.
-          </p>
-          <Button asChild size="lg" className="w-full">
-            <Link to={staff ? "/staff" : "/patient"}>
-              Enter {staff ? "staff" : "patient"} demonstration <ArrowRight />
-            </Link>
-          </Button>
-          <Button asChild variant="link" className="mt-4 w-full">
-            <Link to={staff ? "/patient/login" : "/staff/login"}>
-              {staff ? "Looking for the patient area?" : "Are you a healthcare staff member?"}
-            </Link>
-          </Button>
-          <div className="mt-6">
-            <EmergencyNotice />
-          </div>
-        </div>
-      </main>
-    </>
-  );
-}
+export { LoginScreen } from "./account-screens";
 export function StatusBadge({ status }: { readonly status: EnquiryStatus }): ReactElement {
   const style =
-    status === "Resolved" ? "status-resolved" : status === "In progress" ? "status-progress" : "";
+    status === "Resolved" ? "status-resolved" : status === "In Progress" ? "status-progress" : "";
   return <span className={`status ${style}`}>{status}</span>;
 }
 export function EnquiryList({
@@ -104,7 +61,7 @@ export function EnquiryList({
           <div>
             <h3>{enquiry.topic}</h3>
             <p>
-              {enquiry.id} · {staff ? enquiry.patient : "Ubuntu Care Centre"}
+              {enquiry.id} · {staff ? enquiry.patient : "Metro General Hospital"}
               {enquiry.replies.length > 0 ? ` · ${enquiry.replies.length} reply` : ""}
             </p>
           </div>
@@ -126,25 +83,45 @@ export function EnquiryList({
   );
 }
 export function Dashboard({ staff = false }: { readonly staff?: boolean }): ReactElement {
-  const { enquiries } = useDemo();
-  const visible = staff
-    ? enquiries
-    : enquiries.filter((enquiry) => enquiry.patient === "Nomsa Mokoena");
+  const { enquiries, currentAccount, finishTutorial } = useDemo();
+  const visible = enquiries;
   return (
     <>
       <PageHeading
         eyebrow={staff ? "CARE TEAM OVERVIEW" : "A LITTLE SUPPORT, EVERY STEP"}
-        title={staff ? "Welcome back, Aisha" : "Hello, Nomsa"}
+        title={`Welcome, ${currentAccount?.name ?? ""}`}
         description={
           staff
             ? "Keep patient conversations moving, with care."
             : "It’s good to see you. Your care team is still by your side."
         }
       />
+      <p className="feedback">
+        Metro General Hospital · Fictional demonstration
+        <br />
+        {staff
+          ? `${currentAccount?.department ?? ""} · ${currentAccount?.jobTitle ?? ""}`
+          : `${currentAccount?.reference ?? ""} · ${currentAccount?.category ?? ""}`}
+      </p>
+      {!staff && currentAccount?.tutorialSeen === false ? (
+        <section className="recovery-topic">
+          <h2>Your first visit</h2>
+          <ol className="tutorial-list">
+            <li>Open Care assistant and start a conversation to ask a question.</li>
+            <li>Open Consultation & recovery to read fictional information.</li>
+            <li>Return to My Conversations to reopen saved questions and answers.</li>
+            <li>Choose Speak to a Healthcare Professional to send a question to staff.</li>
+            <li>Check My enquiries or the linked conversation for staff replies.</li>
+          </ol>
+          <Button onClick={finishTutorial} variant="outline">
+            Got it
+          </Button>
+        </section>
+      ) : null}
       {staff ? null : (
         <section className="dashboard-welcome">
-          <h2>You’re home. You’re not on your own.</h2>
-          <p>Find your recovery information or get in touch with your care team.</p>
+          <h2>Support beyond your consultation.</h2>
+          <p>Find your consultation information or get in touch with your care team.</p>
           <Button asChild>
             <Link to="/patient/chat">
               <MessageCircle />
@@ -153,8 +130,14 @@ export function Dashboard({ staff = false }: { readonly staff?: boolean }): Reac
           </Button>
         </section>
       )}
+      {staff ? null : (
+        <section className="recovery-topic mb-6">
+          <h2>Your consultation</h2>
+          <p>{consultationInfo(currentAccount)}</p>
+        </section>
+      )}
       <div className="stat-grid">
-        {(["Pending", "In progress", "Resolved"] satisfies Array<EnquiryStatus>).map((status) => (
+        {(["Pending", "In Progress", "Resolved"] satisfies Array<EnquiryStatus>).map((status) => (
           <div className="stat-card" key={status}>
             <strong>{visible.filter((enquiry) => enquiry.status === status).length}</strong>
             <span>{status} enquiries</span>
@@ -194,11 +177,7 @@ export function Dashboard({ staff = false }: { readonly staff?: boolean }): Reac
 export function EnquiriesScreen({ staff = false }: { readonly staff?: boolean }): ReactElement {
   const { enquiries } = useDemo();
   const [filter, setFilter] = useState<EnquiryStatus | "All">("All");
-  const visible = enquiries.filter(
-    (enquiry) =>
-      (staff || enquiry.patient === "Nomsa Mokoena") &&
-      (filter === "All" || enquiry.status === filter),
-  );
+  const visible = enquiries.filter((enquiry) => filter === "All" || enquiry.status === filter);
   return (
     <>
       <PageHeading
@@ -211,7 +190,7 @@ export function EnquiriesScreen({ staff = false }: { readonly staff?: boolean })
         }
       />
       <div className="suggestions" role="group" aria-label="Filter enquiries">
-        {(["All", "Pending", "In progress", "Resolved"] satisfies Array<EnquiryStatus | "All">).map(
+        {(["All", "Pending", "In Progress", "Resolved"] satisfies Array<EnquiryStatus | "All">).map(
           (status) => (
             <Button
               key={status}
@@ -243,13 +222,14 @@ export function ContactScreen(): ReactElement {
   const navigate = useNavigate();
   const [topic, setTopic] = useState("");
   const [message, setMessage] = useState("");
+  const [category, setCategory] = useState("General patient assistance");
   const urgent = needsEmergencyHelp(message);
   function submit(event: SyntheticEvent<HTMLFormElement>): void {
     event.preventDefault();
     if (topic.trim().length === 0 || message.trim().length === 0) {
       return;
     }
-    const id = addEnquiry(topic.trim(), message.trim());
+    const id = addEnquiry(topic.trim(), message.trim(), category);
     void navigate({ to: "/patient/enquiries/$id", params: { id } });
   }
   return (
@@ -257,7 +237,7 @@ export function ContactScreen(): ReactElement {
       <PageHeading
         eyebrow="WE’RE HERE TO LISTEN"
         title="Contact your care team"
-        description="Send a question to Ubuntu Care Centre’s demonstration care team."
+        description="Send a question to Metro General Hospital’s demonstration care team."
       />
       <p className="form-note">
         Use fictional information only. This form is not monitored and must not be used for urgent
@@ -269,6 +249,20 @@ export function ContactScreen(): ReactElement {
         </div>
       ) : null}
       <form onSubmit={submit}>
+        <div className="form-field">
+          <label htmlFor="category">Enquiry category</label>
+          <select
+            id="category"
+            value={category}
+            onChange={(event) => {
+              setCategory(event.target.value);
+            }}
+          >
+            {enquiryCategories.map((value) => (
+              <option key={value}>{value}</option>
+            ))}
+          </select>
+        </div>
         <div className="form-field">
           <label htmlFor="topic">What is your question about?</label>
           <input
@@ -311,9 +305,7 @@ export function EnquiryDetail({
   readonly staff?: boolean;
 }): ReactElement {
   const { enquiries, respond } = useDemo();
-  const enquiry = enquiries.find(
-    (item) => item.id === id && (staff || item.patient === "Nomsa Mokoena"),
-  );
+  const enquiry = enquiries.find((item) => item.id === id);
   const [reply, setReply] = useState("");
   const [status, setStatus] = useState<EnquiryStatus>(enquiry?.status ?? "Pending");
   const [saved, setSaved] = useState(false);
@@ -323,7 +315,7 @@ export function EnquiryDetail({
         <PageHeading
           eyebrow="ENQUIRIES"
           title="Enquiry unavailable"
-          description="This demonstration enquiry could not be found. Refreshing resets the sample messages."
+          description="This enquiry is unavailable to your account."
         />
         <Button asChild>
           <Link to={staff ? "/staff/enquiries" : "/patient/enquiries"}>Back to enquiries</Link>
@@ -354,6 +346,13 @@ export function EnquiryDetail({
             : "Your message to the demonstration care team"
         }
       />
+      <p className="feedback">
+        Metro General Hospital · {enquiry.patientReference}
+        <br />
+        {enquiry.category} → {enquiry.queue}
+        <br />
+        {timestamp(enquiry.createdAt)} · Assigned to: {enquiry.assignedTo || "Unassigned"}
+      </p>
       <div className="message-card">
         <div className="flex items-center justify-between gap-3">
           <strong>{enquiry.patient}</strong>
@@ -375,8 +374,14 @@ export function EnquiryDetail({
       ) : (
         enquiry.replies.map((text, index) => (
           <div className="reply-card" key={`${enquiry.id}-${index}`}>
-            <strong>Ubuntu Care Centre · Demonstration care team</strong>
+            <strong>Metro General Hospital · Demonstration care team</strong>
             <p>{text}</p>
+            <small>
+              {enquiry.replyRecords[index]?.author ?? "Demonstration care team"} ·{" "}
+              {enquiry.replyRecords[index] === undefined
+                ? "Fictional sample reply"
+                : timestamp(enquiry.replyRecords[index].createdAt)}
+            </small>
           </div>
         ))
       )}
@@ -406,14 +411,14 @@ export function EnquiryDetail({
               value={status}
               onChange={(event) => {
                 const value = event.target.value;
-                if (value === "Pending" || value === "In progress" || value === "Resolved") {
+                if (value === "Pending" || value === "In Progress" || value === "Resolved") {
                   setStatus(value);
                   setSaved(false);
                 }
               }}
             >
               <option>Pending</option>
-              <option>In progress</option>
+              <option>In Progress</option>
               <option>Resolved</option>
             </select>
           </div>
@@ -435,160 +440,39 @@ export function EnquiryDetail({
     </>
   );
 }
-interface ChatMessage {
-  readonly id: number;
-  readonly user: boolean;
-  readonly text: string;
-}
-export function ChatScreen(): ReactElement {
-  const [messages, setMessages] = useState<ReadonlyArray<ChatMessage>>([
-    {
-      id: 0,
-      user: false,
-      text: "Hello, Nomsa. I can help you find sample recovery information or connect with the demonstration care team. I cannot provide medical advice. What would you like help with?",
-    },
-  ]);
-  const [input, setInput] = useState("");
-  const urgent = needsEmergencyHelp(input);
-  function send(text: string): void {
-    if (text.trim().length === 0) {
-      return;
-    }
-    setMessages((previous) => [
-      ...previous,
-      { id: previous.length, user: true, text: text.trim() },
-      { id: previous.length + 1, user: false, text: chatReply(text) },
-    ]);
-    setInput("");
-  }
-  function submit(event: SyntheticEvent<HTMLFormElement>): void {
-    event.preventDefault();
-    send(input);
-  }
-  return (
-    <>
-      <PageHeading
-        eyebrow="SUPPORT, NOT MEDICAL ADVICE"
-        title="Your care assistant"
-        description="A little help finding information and reaching the right people."
-      />
-      <p className="form-note">
-        Scripted demonstration replies, not live AI. For any clinical concern, speak to a healthcare
-        professional.
-      </p>
-      <div className="suggestions">
-        {["Find discharge instructions", "Check enquiry status", "Contact my care team"].map(
-          (text) => (
-            <Button
-              key={text}
-              variant="outline"
-              onClick={() => {
-                send(text);
-              }}
-            >
-              {text}
-            </Button>
-          ),
-        )}
-      </div>
-      {urgent ? (
-        <div className="mb-5" role="alert">
-          <EmergencyNotice />
-        </div>
-      ) : null}
-      <div className="chat-surface">
-        <div className="chat-header">
-          <span className="avatar">
-            <HeartPulse size={21} />
-          </span>
-          <div>
-            <strong>MediConnect care assistant</strong>
-            <small>Scripted support · Demonstration</small>
-          </div>
-        </div>
-        <div className="chat-messages" aria-live="polite">
-          {messages.map((message) => (
-            <div
-              key={message.id}
-              className={message.user ? "chat-bubble chat-user" : "chat-bubble"}
-              role={message.text === emergencyInstruction ? "alert" : undefined}
-            >
-              {message.text}
-            </div>
-          ))}
-        </div>
-        <form onSubmit={submit} className="chat-input">
-          <input
-            aria-label="Your question"
-            value={input}
-            onChange={(event) => {
-              setInput(event.target.value);
-            }}
-            placeholder="Type your question…"
-            maxLength={2000}
-            required
-          />
-          <Button type="submit" size="lg" aria-label="Send question">
-            <Send />
-          </Button>
-        </form>
-      </div>
-      <Button asChild variant="link" className="mt-4 px-0">
-        <Link to="/patient/contact">
-          Contact a healthcare professional <ArrowRight />
-        </Link>
-      </Button>
-    </>
-  );
-}
+export { ConversationsScreen as ChatScreen } from "./conversation-screens";
 export function RecoveryScreen(): ReactElement {
+  const { currentAccount } = useDemo();
   return (
     <>
       <PageHeading
-        eyebrow="ONE STEP AT A TIME"
-        title="Recovery information"
-        description="A place for the information you receive from your healthcare facility."
+        eyebrow="METRO GENERAL HOSPITAL"
+        title="Consultation & recovery information"
+        description="Fictional information for your consultation, treatment or recovery."
       />
-      <div className="feedback">
-        <ShieldCheck className="inline mr-2" size={17} />
-        Fictional sample content — not facility-approved medical guidance.
-      </div>
+      <p className="feedback">
+        Fictional demonstration content — requires clinical review before real-world use. Not
+        facility-approved medical guidance.
+      </p>
       <section className="recovery-topic">
-        <h2>
-          <FileText size={21} />
-          Your discharge documents
-        </h2>
+        <h2>Your consultation</h2>
         <p>
-          This is where discharge documents from your healthcare facility would appear. No medical
-          documents are attached in this demonstration. Contact your care team if you need a copy or
-          help understanding your instructions.
+          {currentAccount?.name} · {currentAccount?.reference} · {currentAccount?.category}
         </p>
+        <p>{consultationInfo(currentAccount)}</p>
       </section>
-      <section className="recovery-topic">
-        <h2>
-          <BookOpen size={21} />
-          Understanding your recovery plan
-        </h2>
-        <p>
-          Your healthcare facility will provide your individual recovery instructions. Ask your care
-          team to explain anything that is unclear. This demonstration cannot tell you which
-          activities, treatments or medicines are appropriate for you.
-        </p>
-      </section>
-      <section className="recovery-topic">
-        <h2>
-          <Phone size={21} />
-          Knowing who to contact
-        </h2>
-        <p>
-          For questions about your recovery, contact an appropriate healthcare professional. Do not
-          wait for a message response if you need urgent help.
-        </p>
-      </section>
+      {recoveryDocuments.map((document) => (
+        <section className="recovery-topic" key={document.id}>
+          <h2>{document.title}</h2>
+          <p>{document.content}</p>
+          <small>{document.id} · Fictional source</small>
+        </section>
+      ))}
       <Button asChild size="lg" className="mt-7">
         <Link to="/patient/contact">
           <Mail />
-          Ask your care team <ArrowRight />
+          Ask your care team
+          <ArrowRight />
         </Link>
       </Button>
     </>
