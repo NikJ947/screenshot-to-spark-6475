@@ -49,7 +49,7 @@ function Welcome() {
                 Connected care, even after you leave
               </span>
               <h1>
-                MediConnect <span className="text-primary">AI</span>
+                Welcome to <span className="text-primary">Medicare</span>
               </h1>
               <p className="hero-tagline">
                 Better Recovery.
