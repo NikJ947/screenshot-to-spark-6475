@@ -63,3 +63,4 @@ them unused.
 - Filter staff enquiries by the authenticated fictional account's department in both provider reads and response writes, to demonstrate departmental queue boundaries without claiming production security.
 - Keep the QR destination in one browser-safe public-link module and print only the patient information card, so changing the deployment address does not affect account data.
 - Keep public branding and notices in a dependency-free public shell, with area layouts rendering login instead of Outlet when access fails, to avoid cyclic imports and hydration-time redirects in the offline prototype.
+- Import app images as real files in src/assets (not Lovable asset pointers), so they load when the project runs locally with npm run dev as well as when deployed.

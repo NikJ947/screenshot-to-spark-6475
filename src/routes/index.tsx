@@ -13,7 +13,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Brand, PublicHeader } from "@/components/mediconnect/shell";
 import { pageHead } from "@/lib/demo";
-import careAsset from "@/assets/mediconnect-care.asset.json";
+import careUrl from "@/assets/mediconnect-care.jpg";
 export const Route = createFileRoute("/")({
   head: () =>
     pageHead(
@@ -30,7 +30,7 @@ function Welcome() {
         <section className="hero">
           <img
             className="hero-photo"
-            src={careAsset.url}
+            src={careUrl}
             alt="A nurse and an older woman sharing a warm conversation over a tablet at home"
           />
           <div className="hero-content site-width">

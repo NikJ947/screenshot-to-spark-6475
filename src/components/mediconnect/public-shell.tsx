@@ -3,13 +3,15 @@ import { ArrowRight, ShieldCheck, Phone } from "lucide-react";
 import type { ReactElement } from "react";
 import { Button } from "@/components/ui/button";
 import { emergencyInstruction } from "@/lib/demo";
-import logoAsset from "@/assets/mediconnect-official.png.asset.json";
+import logoUrl from "@/assets/mediconnect-bubble-logo.png";
 export function Brand(): ReactElement {
   return (
     <Link to="/" className="brand" aria-label="MediConnect AI home">
       <img
         className="official-logo"
-        src={logoAsset.url}
+        src={logoUrl}
+        width={750}
+        height={450}
         alt="MediConnect AI — Connecting Patients. Empowering Healthcare."
       />
     </Link>
